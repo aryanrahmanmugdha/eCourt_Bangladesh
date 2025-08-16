@@ -1,0 +1,24 @@
+const express = require('express');
+const router = express.Router();
+const protect = require('../middleware/authMiddleware');
+const roleMiddleware = require('../middleware/roleMiddleware');
+const { updateSchedule } = require('../controllers/userController');
+
+// Existing GET /profile route
+router.get('/profile', protect, async (req, res) => {
+  try {
+    const user = await require('../models/User').findById(req.user.id).select('-password');
+    if (!user) return res.status(404).json({ message: 'User not found' });
+    res.json(user);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+// PUT /schedule - Update lawyer schedule
+router.put('/schedule', protect, roleMiddleware(['lawyer']), updateSchedule);
+
+module.exports = router;
+
+
