@@ -98,7 +98,7 @@ const FAQ = () => {
     try {
       await submitQuestion(question, token);
       setQuestion("");
-      // Refresh the user's FAQs to show the new question
+      // Refreshing user FAQs after submission
       fetchUserFaqs();
     } catch (err) {
       console.error("Error submitting question:", err);

@@ -9,28 +9,48 @@ const Dashboard = () => {
         <div className="bg-white shadow rounded-lg p-6 flex flex-col items-center">
           <h2 className="text-xl font-semibold mb-2">Appointments</h2>
           <p className="mb-4 text-gray-600">View, book, and respond to appointments.</p>
-          <Link to="/view-appointments" className="btn-primary">View Appointments</Link>
-          <Link to="/book-appointment" className="btn-secondary mt-2">Book Appointment</Link>
+          <Link to="/view-appointments" className="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600">View Appointments</Link>
+          <Link to="/book-appointment" className="bg-gray-300 text-gray-800 px-4 py-2 rounded-md hover:bg-gray-400 mt-2">Book Appointment</Link>
         </div>
         <div className="bg-white shadow rounded-lg p-6 flex flex-col items-center">
           <h2 className="text-xl font-semibold mb-2">FAQs</h2>
           <p className="mb-4 text-gray-600">Browse or manage frequently asked questions.</p>
-          <Link to="/faq" className="btn-primary">View FAQs</Link>
-          <Link to="/manage-faqs" className="btn-secondary mt-2">Manage FAQs</Link>
+          <Link to="/faq" className="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600">View FAQs</Link>
+          <Link to="/manage-faqs" className="bg-gray-300 text-gray-800 px-4 py-2 rounded-md hover:bg-gray-400 mt-2">Manage FAQs</Link>
         </div>
         <div className="bg-white shadow rounded-lg p-6 flex flex-col items-center">
           <h2 className="text-xl font-semibold mb-2">Users</h2>
           <p className="mb-4 text-gray-600">Register, login, and manage users.</p>
-          <Link to="/register" className="btn-primary">Register</Link>
-          <Link to="/login" className="btn-secondary mt-2">Login</Link>
+          <Link to="/register" className="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600">Register</Link>
+          <Link to="/login" className="bg-gray-300 text-gray-800 px-4 py-2 rounded-md hover:bg-gray-400 mt-2">Login</Link>
         </div>
         <div className="bg-white shadow rounded-lg p-6 flex flex-col items-center">
           <h2 className="text-xl font-semibold mb-2">Dashboards</h2>
           <p className="mb-4 text-gray-600">Access role-based dashboards.</p>
-          <Link to="/dashboard/admin" className="btn-primary">Admin Dashboard</Link>
-          <Link to="/dashboard/lawyer" className="btn-secondary mt-2">Lawyer Dashboard</Link>
-          <Link to="/dashboard/judge" className="btn-secondary mt-2">Judge Dashboard</Link>
-          <Link to="/dashboard/general" className="btn-secondary mt-2">General Dashboard</Link>
+          <Link to="/dashboard/admin" className="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600">Admin Dashboard</Link>
+          <Link to="/dashboard/lawyer" className="bg-gray-300 text-gray-800 px-4 py-2 rounded-md hover:bg-gray-400 mt-2">Lawyer Dashboard</Link>
+          <Link to="/dashboard/judge" className="bg-gray-300 text-gray-800 px-4 py-2 rounded-md hover:bg-gray-400 mt-2">Judge Dashboard</Link>
+          <Link to="/dashboard/general" className="bg-gray-300 text-gray-800 px-4 py-2 rounded-md hover:bg-gray-400 mt-2">General Dashboard</Link>
+        </div>
+        <div className="bg-white shadow rounded-lg p-6 flex flex-col items-center col-span-1 md:col-span-2">
+          <h2 className="text-xl font-semibold mb-2">Case Database</h2>
+          <p className="mb-4 text-gray-600">Search public case references from Bangladesh Supreme Court.</p>
+          <Link to="/search-database" className="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600">Search Cases</Link>
+        </div>
+        <div className="bg-white shadow rounded-lg p-6 flex flex-col items-center col-span-1 md:col-span-2">
+          <h2 className="text-xl font-semibold mb-2">Lawyers</h2>
+          <p className="mb-4 text-gray-600">View a list of available lawyers.</p>
+          <Link to="/lawyers" className="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600">View Lawyers</Link>
+        </div>
+        <div className="bg-white shadow rounded-lg p-6 flex flex-col items-center">
+          <h2 className="text-xl font-semibold mb-2">File a Case</h2>
+          <p className="mb-4 text-gray-600">Submit a new case for review.</p>
+          <Link to="/file-case" className="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600">File a Case</Link>
+        </div>
+        <div className="bg-white shadow rounded-lg p-6 flex flex-col items-center">
+          <h2 className="text-xl font-semibold mb-2">Check Case Status</h2>
+          <p className="mb-4 text-gray-600">View the status of your filed cases.</p>
+          <Link to="/check-status" className="bg-gray-300 text-gray-800 px-4 py-2 rounded-md hover:bg-gray-400">Check Status</Link>
         </div>
       </div>
     </div>

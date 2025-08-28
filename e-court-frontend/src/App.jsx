@@ -1,4 +1,3 @@
-// src/App.jsx
 import { Routes, Route, Navigate } from 'react-router-dom';
 import Home from './pages/Home';
 import Login from './pages/Login';
@@ -12,9 +11,14 @@ import LawyerDashboard from './pages/dashboards/LawyerDashboard';
 import JudgeDashboard from './pages/dashboards/JudgeDashboard';
 import ViewAppointments from './pages/ViewAppointments';
 import BookAppointment from './pages/BookAppointment';
+import SearchableDatabase from './components/SearchableDatabase';
 import Navbar from './components/Navbar';
 import PrivateRoute from './components/PrivateRoute';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import LawyerList from './components/LawyerList';
+import LawyerProfile from './components/LawyerProfile';
+import CaseFilingForm from './components/CaseFilingForm';
+import CheckStatus from './pages/CheckStatus'; 
 
 function App() {
   const { user } = useAuth();
@@ -31,6 +35,9 @@ function App() {
         <Route path="/dashboard/general" element={<GeneralDashboard />} />
         <Route path="/view-appointments" element={<ViewAppointments />} />
         <Route path="/book-appointment" element={<BookAppointment />} />
+        <Route path="/search-database" element={<SearchableDatabase />} />
+        <Route path="/lawyers" element={<LawyerList />} />
+        <Route path="/lawyer/:lawyerId" element={<LawyerProfile />} />
 
         {/* Protected routes */}
         <Route
@@ -57,13 +64,27 @@ function App() {
             </PrivateRoute>
           }
         />
-
-        {/* Protected: General user can ask questions */}
         <Route
           path="/faq/ask"
           element={
             <PrivateRoute allowedRoles={['general']}>
               <AskQuestion />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/file-case"
+          element={
+            <PrivateRoute allowedRoles={['general']}>
+              <CaseFilingForm />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/check-status"
+          element={
+            <PrivateRoute allowedRoles={['general']}>
+              <CheckStatus />
             </PrivateRoute>
           }
         />
@@ -82,9 +103,6 @@ export default function AppWithAuth() {
     </AuthProvider>
   );
 }
-
-
-
 
 
 

@@ -2,7 +2,8 @@ const express = require('express');
 const router = express.Router();
 const protect = require('../middleware/authMiddleware');
 const roleMiddleware = require('../middleware/roleMiddleware');
-const { updateSchedule } = require('../controllers/userController');
+const { updateSchedule, getLawyerProfile } = require('../controllers/userController');
+const { getLawyers } = require('../controllers/lawyerController');
 
 // Existing GET /profile route
 router.get('/profile', protect, async (req, res) => {
@@ -18,6 +19,12 @@ router.get('/profile', protect, async (req, res) => {
 
 // PUT /schedule - Update lawyer schedule
 router.put('/schedule', protect, roleMiddleware(['lawyer']), updateSchedule);
+
+// New GET /lawyers route
+router.get('/lawyers', protect, roleMiddleware(['general', 'admin']), getLawyers);
+
+// New GET /profile/:lawyerId route
+router.get('/profile/:lawyerId', protect, roleMiddleware(['general', 'admin']), getLawyerProfile);
 
 module.exports = router;
 

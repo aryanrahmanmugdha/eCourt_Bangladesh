@@ -1,4 +1,3 @@
-// src/components/Navbar.jsx
 import { Link } from 'react-router-dom';
 
 const Navbar = ({ user }) => {
@@ -16,8 +15,9 @@ const Navbar = ({ user }) => {
       <div className="space-x-4">
         <Link to="/">Home</Link>
         <Link to="/faq">FAQ</Link>
+        <Link to="/search-database">Case Database</Link>
         {user?.role === 'general' && <Link to="/faq/ask">Ask Question</Link>}
-        {user?.role === 'admin' && <Link to="/admin">Admin Panel</Link>}
+        {user?.role === 'admin' && <Link to="/dashboard/admin">Admin Panel</Link>}
       </div>
       <div>
         {user ? (
@@ -41,7 +41,6 @@ const Navbar = ({ user }) => {
 };
 
 export default Navbar;
-
 
 
 

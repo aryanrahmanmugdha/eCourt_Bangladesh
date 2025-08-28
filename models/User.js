@@ -36,9 +36,9 @@ const userSchema = new mongoose.Schema({
           enum: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
           required: true,
         },
-        from: { type: String, required: true },     // e.g. "09:00"
-        to: { type: String, required: true },       // e.g. "17:00"
-        location: { type: String, required: true }, // e.g. "Courtroom 5"
+        from: { type: String, required: true },     
+        to: { type: String, required: true },       
+        location: { type: String, required: true }, 
       },
     ],
     default: [],
