@@ -1,19 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import DatePicker from 'react-datepicker';
-import 'react-datepicker/dist/react-datepicker.css';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import HearingCalendar from '../components/HearingCalendar';
 
 const CheckStatus = () => {
   const [cases, setCases] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [selectedCase, setSelectedCase] = useState(null);
-  const [newHearingDates, setNewHearingDates] = useState([]);
   const navigate = useNavigate();
-  const userRole = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')).role : 'general';
-  const userId = localStorage.getItem('userId');
-  const token = localStorage.getItem('token'); // Explicitly get token
+  const { user, userId, token } = useAuth();
+  const userRole = user?.role || 'general';
 
   useEffect(() => {
     const fetchCases = async () => {
@@ -24,9 +22,9 @@ const CheckStatus = () => {
           return;
         }
         const res = await axios.get('http://localhost:5000/api/cases/my-cases', {
-          headers: { Authorization: `Bearer ${token}` }, // Ensure token is sent
+          headers: { Authorization: `Bearer ${token}` },
         });
-        console.log('Fetched cases:', res.data); // Debug log
+        console.log('Fetched cases:', res.data);
         setCases(res.data);
       } catch (err) {
         setError(`Failed to load cases: ${err.message}`);
@@ -36,35 +34,32 @@ const CheckStatus = () => {
       }
     };
     fetchCases();
-    const interval = setInterval(fetchCases, 10000); // Poll every 10 seconds
+    const interval = setInterval(fetchCases, 5000); // Poll every 5 seconds
     return () => clearInterval(interval);
-  }, [token]); // Re-run if token changes
+  }, [token]);
 
   const handleViewStatus = (caseId) => {
     const caseData = cases.find(c => c._id === caseId);
     setSelectedCase(caseData);
-    setNewHearingDates(caseData.hearingDates || []);
   };
 
-  const handleSaveHearingDates = async () => {
-    if (!selectedCase || !newHearingDates.length) return;
-
+  const handleSaveHearingDates = async (caseId, hearingDates) => {
     try {
       const res = await axios.put(
-        `http://localhost:5000/api/cases/${selectedCase._id}/hearing-dates/edit`,
-        { hearingDates: newHearingDates },
+        'http://localhost:5000/api/cases/hearing-dates',
+        { caseId, hearingDates },
         { headers: { Authorization: `Bearer ${token}` } }
       );
       alert('Hearing dates updated successfully');
-      setSelectedCase({ ...selectedCase, hearingDates: newHearingDates });
-      setCases(cases.map(c => c._id === selectedCase._id ? { ...c, hearingDates: newHearingDates } : c));
+      setSelectedCase(res.data.case);
+      setCases(cases.map(c => c.caseId === caseId ? res.data.case : c));
     } catch (err) {
       setError(`Failed to update hearing dates: ${err.message}`);
       console.error('Update error:', err);
     }
   };
 
-  const isJudgeAssigned = selectedCase?.judge?.toString() === userId;
+  const canUpdateDates = userRole === 'admin' || (userRole === 'judge' && selectedCase?.judge?.toString() === userId);
 
   if (loading) return <p>Loading...</p>;
   if (error) return <p>{error}</p>;
@@ -79,8 +74,12 @@ const CheckStatus = () => {
           <h2 className="text-2xl font-semibold mb-4">Your Cases</h2>
           {cases.map((caseItem) => (
             <div key={caseItem._id} className="bg-white shadow rounded-lg p-4 mb-4">
-              <h3 className="text-lg font-medium">Case ID: {caseItem._id}</h3>
+              <h3 className="text-lg font-medium">Case ID: {caseItem.caseId}</h3>
               <p><strong>Status:</strong> {caseItem.status}</p>
+              <p><strong>Court:</strong> {caseItem.courtNumber || 'Not assigned'}</p>
+              <p><strong>Judge:</strong> {caseItem.judge ? caseItem.judge.name : 'Not assigned'}</p>
+              <p><strong>Lawyer:</strong> {caseItem.lawyer ? caseItem.lawyer.name : 'Not assigned'}</p>
+              <p><strong>Hearing Dates:</strong> {caseItem.hearingDates ? caseItem.hearingDates.map(date => new Date(date).toLocaleDateString()).join(', ') : 'Not scheduled'}</p>
               <button
                 onClick={() => handleViewStatus(caseItem._id)}
                 className="mt-2 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
@@ -98,32 +97,20 @@ const CheckStatus = () => {
               >
                 Close
               </button>
+              <p><strong>Case ID:</strong> {selectedCase.caseId}</p>
               <p><strong>Status:</strong> {selectedCase.status}</p>
-              <p><strong>Expenses:</strong> {selectedCase.expenses} BDT</p>
-              <p><strong>Judge:</strong> {selectedCase.judge ? selectedCase.judge.name : 'Not assigned'}</p>
               <p><strong>Court Number:</strong> {selectedCase.courtNumber || 'Not assigned'}</p>
+              <p><strong>Judge:</strong> {selectedCase.judge ? selectedCase.judge.name : 'Not assigned'}</p>
               <p><strong>Lawyer:</strong> {selectedCase.lawyer ? selectedCase.lawyer.name : 'Not assigned'}</p>
-              <p><strong>Current Hearing Dates:</strong> {selectedCase.hearingDates ? selectedCase.hearingDates.map(date => new Date(date).toLocaleDateString()).join(', ') : 'Not scheduled'}</p>
-              <p><strong>Verdicts:</strong> {selectedCase.verdicts.join(', ') || 'None'}</p>
-              <p><strong>Notes:</strong> {selectedCase.notes.join(', ') || 'None'}</p>
-              <p><strong>Judgement:</strong> {selectedCase.judgement || 'Not issued'}</p>
-              {userRole === 'judge' && isJudgeAssigned && (
+              <p><strong>Hearing Dates:</strong> {selectedCase.hearingDates ? selectedCase.hearingDates.map(date => new Date(date).toLocaleDateString()).join(', ') : 'Not scheduled'}</p>
+              {canUpdateDates && (
                 <div className="mt-4">
-                  <h4 className="text-md font-medium">Edit Hearing Dates</h4>
-                  <DatePicker
-                    selected={newHearingDates[0]}
-                    onChange={(dates) => setNewHearingDates(dates)}
-                    multiple
-                    dateFormat="dd/MM/yyyy"
-                    className="border p-2 rounded-md w-full mb-2"
-                    placeholderText="Select hearing dates"
+                  <HearingCalendar
+                    onSave={handleSaveHearingDates}
+                    initialDates={selectedCase.hearingDates}
+                    role={userRole}
+                    caseId={selectedCase.caseId}
                   />
-                  <button
-                    onClick={handleSaveHearingDates}
-                    className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600"
-                  >
-                    Save Hearing Dates
-                  </button>
                 </div>
               )}
             </div>

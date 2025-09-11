@@ -16,7 +16,7 @@ const Dashboard = () => {
           <h2 className="text-xl font-semibold mb-2">FAQs</h2>
           <p className="mb-4 text-gray-600">Browse or manage frequently asked questions.</p>
           <Link to="/faq" className="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600">View FAQs</Link>
-          <Link to="/manage-faqs" className="bg-gray-300 text-gray-800 px-4 py-2 rounded-md hover:bg-gray-400 mt-2">Manage FAQs</Link>
+          <Link to="/dashboard/admin" className="bg-gray-300 text-gray-800 px-4 py-2 rounded-md hover:bg-gray-400 mt-2">Manage FAQs</Link>
         </div>
         <div className="bg-white shadow rounded-lg p-6 flex flex-col items-center">
           <h2 className="text-xl font-semibold mb-2">Users</h2>
@@ -51,6 +51,11 @@ const Dashboard = () => {
           <h2 className="text-xl font-semibold mb-2">Check Case Status</h2>
           <p className="mb-4 text-gray-600">View the status of your filed cases.</p>
           <Link to="/check-status" className="bg-gray-300 text-gray-800 px-4 py-2 rounded-md hover:bg-gray-400">Check Status</Link>
+        </div>
+        <div className="bg-white shadow rounded-lg p-6 flex flex-col items-center col-span-1 md:col-span-2">
+          <h2 className="text-xl font-semibold mb-2">Court Schedule</h2>
+          <p className="mb-4 text-gray-600">View the schedule of courts and judges.</p>
+          <Link to="/court-schedule" className="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600">View Court Schedule</Link>
         </div>
       </div>
     </div>

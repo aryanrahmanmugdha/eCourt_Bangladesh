@@ -16,6 +16,7 @@ const Navbar = ({ user }) => {
         <Link to="/">Home</Link>
         <Link to="/faq">FAQ</Link>
         <Link to="/search-database">Case Database</Link>
+        <Link to="/court-schedule">Court Schedule</Link> 
         {user?.role === 'general' && <Link to="/faq/ask">Ask Question</Link>}
         {user?.role === 'admin' && <Link to="/dashboard/admin">Admin Panel</Link>}
       </div>
@@ -41,12 +42,3 @@ const Navbar = ({ user }) => {
 };
 
 export default Navbar;
-
-
-
-
-
-
-
-
-

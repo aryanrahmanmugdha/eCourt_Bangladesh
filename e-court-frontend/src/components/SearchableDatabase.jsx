@@ -3,7 +3,7 @@ import axios from 'axios';
 
 const SearchableDatabase = () => {
   const [filters, setFilters] = useState({ type: '', reference: '', party: '' });
-  const [allCases, setAllCases] = useState([]); // Store all fetched cases
+  const [allCases, setAllCases] = useState([]); 
   const [filteredCases, setFilteredCases] = useState([]);
   const [loading, setLoading] = useState(false);
 
@@ -22,11 +22,11 @@ const SearchableDatabase = () => {
   };
 
   useEffect(() => {
-    fetchCases(); // Fetch all cases on mount
+    fetchCases(); // fetch all cases on mount
   }, []);
 
   useEffect(() => {
-    // Client-side filtering
+    //  filtering
     let tempCases = allCases;
     if (filters.type) {
       tempCases = tempCases.filter(c => c.division.toLowerCase().includes(filters.type.toLowerCase()) || c.act.toLowerCase().includes(filters.type.toLowerCase()));

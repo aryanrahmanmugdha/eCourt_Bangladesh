@@ -17,10 +17,12 @@
     "cors": "^2.8.5",
     "dotenv": "^17.2.1",
     "express": "^5.1.0",
+    "express-async-handler": "^1.2.0",
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.18.0",
     "multer": "^2.0.2",
     "puppeteer": "^23.5.3",
+    "react-calendar": "^6.0.0",
     "react-datepicker": "^8.7.0",
     "react-router-dom": "^7.8.2"
   },

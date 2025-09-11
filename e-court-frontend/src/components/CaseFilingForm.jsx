@@ -8,18 +8,16 @@ const CaseFilingForm = () => {
     address: '',
     contactNumber: '',
     caseType: 'Civil',
+    details: '', 
     causeOfAction: '',
     reliefSought: '',
     defendantNames: '',
     defendantAddress: '',
     defendantContact: '',
-    documents: [],
-    documentDescriptions: [],
     preferredCourt: 'District Judge Court',
     district: '',
     courtFeeEstimate: 0,
   });
-  const [files, setFiles] = useState([]);
   const [error, setError] = useState('');
 
   const handleChange = (e) => {
@@ -27,43 +25,16 @@ const CaseFilingForm = () => {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleFileChange = (e) => {
-    const selectedFiles = Array.from(e.target.files);
-    setFiles(selectedFiles);
-    setFormData((prev) => ({
-      ...prev,
-      documents: selectedFiles.map((file) => file.name),
-      documentDescriptions: selectedFiles.map(() => ''),
-    }));
-  };
-
-  const handleDescriptionChange = (index, value) => {
-    setFormData((prev) => {
-      const newDescriptions = [...prev.documentDescriptions];
-      newDescriptions[index] = value;
-      return { ...prev, documentDescriptions: newDescriptions };
-    });
-  };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.address || !formData.contactNumber || !formData.causeOfAction || !formData.reliefSought || !formData.district) {
-      setError('Please fill all required fields.');
+    if (!formData.address || !formData.contactNumber || !formData.causeOfAction || !formData.reliefSought || !formData.district || !formData.details) {
+      setError('Please fill all required fields (*).');
       return;
     }
 
-    const formDataToSend = new FormData();
-    Object.entries(formData).forEach(([key, value]) => {
-      if (key !== 'documents' && key !== 'documentDescriptions') {
-        formDataToSend.append(key, value);
-      }
-    });
-    formDataToSend.append('documentDescriptions', JSON.stringify(formData.documentDescriptions));
-    files.forEach((file) => formDataToSend.append('files', file));
-
     try {
-      await axios.post('http://localhost:5000/api/cases', formDataToSend, {
-        headers: { Authorization: `Bearer ${localStorage.getItem('token')}`, 'Content-Type': 'multipart/form-data' },
+      const response = await axios.post('http://localhost:5000/api/cases', formData, {
+        headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
       });
       alert('Case filed successfully! Check status later.');
       setFormData({
@@ -71,21 +42,19 @@ const CaseFilingForm = () => {
         address: '',
         contactNumber: '',
         caseType: 'Civil',
+        details: '',
         causeOfAction: '',
         reliefSought: '',
         defendantNames: '',
         defendantAddress: '',
         defendantContact: '',
-        documents: [],
-        documentDescriptions: [],
         preferredCourt: 'District Judge Court',
         district: '',
         courtFeeEstimate: 0,
       });
-      setFiles([]);
       setError('');
     } catch (error) {
-      console.error('Error filing case:', error);
+      console.error('Error filing case:', error.response?.data || error);
       setError('Failed to file case. Please try again.');
     }
   };
@@ -142,6 +111,17 @@ const CaseFilingForm = () => {
           </select>
         </div>
         <div className="mb-4">
+          <label className="block mb-2">Details *</label>
+          <textarea
+            name="details"
+            value={formData.details}
+            onChange={handleChange}
+            className="border p-2 rounded-md w-full"
+            placeholder="Provide case details here"
+            required
+          />
+        </div>
+        <div className="mb-4">
           <label className="block mb-2">Cause of Action *</label>
           <textarea
             name="causeOfAction"
@@ -169,7 +149,6 @@ const CaseFilingForm = () => {
             value={formData.defendantNames}
             onChange={handleChange}
             className="border p-2 rounded-md w-full"
-            
           />
         </div>
         <div className="mb-4">
@@ -190,28 +169,6 @@ const CaseFilingForm = () => {
             onChange={handleChange}
             className="border p-2 rounded-md w-full"
           />
-        </div>
-        <div className="mb-4">
-          <label className="block mb-2">Upload Documents</label>
-          <input
-            type="file"
-            multiple
-            onChange={handleFileChange}
-            className="border p-2 rounded-md w-full"
-            accept="application/pdf,image/jpeg,image/png"
-          />
-          {files.map((file, index) => (
-            <div key={index} className="mt-2">
-              <p>{file.name}</p>
-              <input
-                type="text"
-                placeholder="Description"
-                value={formData.documentDescriptions[index] || ''}
-                onChange={(e) => handleDescriptionChange(index, e.target.value)}
-                className="border p-2 rounded-md w-full mt-1"
-              />
-            </div>
-          ))}
         </div>
         <div className="mb-4">
           <label className="block mb-2">Preferred Court</label>
